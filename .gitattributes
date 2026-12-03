@@ -9,3 +9,5 @@
 *.toml text eol=lf
 *.cmd text eol=crlf
 *.ico binary
+*.jpg binary
+*.mp4 binary

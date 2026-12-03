@@ -12,7 +12,13 @@ ContestPilot은 이 과정을 줄이기 위해 전공과 관심 분야, 필요�
 
 ## 실행 화면과 시연 영상
 
-**시연 영상은 아직 업로드하지 않았습니다.** 영상 파일을 추가한 뒤 이 위치에 재생·다운로드 링크를 연결할 예정입니다. 현재 아래의 CLI 출력 예시와 검증 기록은 제공하지만, 과제에서 요구한 스크린샷 또는 시연 영상 항목은 영상 업로드 전까지 미완료입니다.
+사용자가 제공한 **Windows 데스크톱 앱 시연 영상**입니다. 프로필 설정, 추천 결과 표시, 마감 달력과 날짜별 목록을 확인할 수 있습니다. 길이는 약 **1분 34초**입니다.
+
+[![ContestPilot 실행 화면 — 시연 영상 열기](docs/media/contestpilot-demo.jpg)](docs/media/contestpilot-demo.mp4)
+
+[시연 영상 파일 보기](docs/media/contestpilot-demo.mp4) · [MP4 원본 열기·다운로드](https://raw.githubusercontent.com/zz-sungwon/ContestPilot/main/docs/media/contestpilot-demo.mp4) · [영상 정보](docs/media/README.md)
+
+미리보기 이미지는 영상의 실제 화면에서 추출했습니다. 영상의 공고·일정은 촬영 당시 결과이며, 현재 실시간 조회 결과와 달라질 수 있습니다.
 
 제출 항목별 상태와 5분 발표 안내는 [과제 제출 점검표](docs/SUBMISSION.md)에 정리했습니다.
 
