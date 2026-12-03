@@ -1,0 +1,14 @@
+{
+  "max_iterations": 16,
+  "max_tools": 30,
+  "max_seconds": 240,
+  "max_tokens": 128000,
+  "max_output_tokens": 1800,
+  "target_results": 3,
+  "min_recommendation_score": 60,
+  "min_relevance": 20,
+  "max_recommendations": 5,
+  "list_pages": 5,
+  "max_source_records": 100,
+  "max_details_per_source": 12
+}
