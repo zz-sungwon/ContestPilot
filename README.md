@@ -4,6 +4,18 @@
 
 현재 기본 사용 방식은 **Windows 데스크톱 캘린더 + Gemini**입니다. 저장한 프로필에 따라 앱 실행 중 주기적으로 추천을 확인합니다. 자연어 탐색과 후속 대화를 확인할 수 있는 CLI 및 Streamlit 화면도 유지합니다.
 
+## 해결하려는 문제와 개발 목적
+
+공모전을 찾을 때 여러 사이트를 반복해서 방문하고, 공고마다 참가 자격·관심 분야·마감일을 직접 비교해야 합니다. 관심 있는 공고를 찾더라도 일정 확인을 놓치기 쉽습니다.
+
+ContestPilot은 이 과정을 줄이기 위해 전공과 관심 분야, 필요한 준비 기간을 저장하고 조건이 확인된 공고를 PC 달력에서 알려주는 서비스로 설계했습니다. 수업에서 배운 Workflow와 Agent의 역할을 실제 수집·판단·알림 과정에 적용하고, 작은 범위라도 실행과 테스트가 가능한 프로그램을 만드는 것이 목적입니다.
+
+## 실행 화면과 시연 영상
+
+**시연 영상은 아직 업로드하지 않았습니다.** 영상 파일을 추가한 뒤 이 위치에 재생·다운로드 링크를 연결할 예정입니다. 현재 아래의 CLI 출력 예시와 검증 기록은 제공하지만, 과제에서 요구한 스크린샷 또는 시연 영상 항목은 영상 업로드 전까지 미완료입니다.
+
+제출 항목별 상태와 5분 발표 안내는 [과제 제출 점검표](docs/SUBMISSION.md)에 정리했습니다.
+
 ## 주요 기능
 
 - 전공·관심 키워드·개인 참가·현금 상금·최소 준비 기간을 조건으로 탐색
@@ -209,5 +221,26 @@ OpenAI는 선택 사항입니다. `$env:OPENAI_API_KEY`, `$env:OPENAI_MODEL`을 
 - 적합도는 상대 점수이며 합격 확률이 아닙니다. 독립적인 사람 평가·LLM gold set 평가는 향후 과제입니다.
 - 메모리는 세션·로컬 파일 범위입니다. 계정·외부 DB·기기 동기화·RAG·Multi-Agent·MCP는 없습니다.
 - 승인된 공식 피드, 자격·모집 단계 정규화, 독립 평가 데이터, 일정 동기화·배포 서명을 개선 방향으로 둡니다.
+
+## 참고 자료와 오픈소스·AI 도구 활용
+
+개발 과정에서 **OpenAI ChatGPT/Codex**를 제공된 PRD 검토, 코드 작성·수정, 오류 분석, 테스트·실행 확인, 문서 작성과 GitHub 제출 정리에 활용했습니다. 앱에서 실행되는 추천 모델은 기본 **Gemini API**이며, 개발 보조 도구와 구분합니다. MockModel은 별도의 규칙 기반 시연입니다. 실행 검증 범위와 실제 LLM 품질 평가의 한계는 [검증 기록](docs/VALIDATION.md)에 명시했습니다.
+
+기존 공모전 수집 PoC의 수집기·공고 스키마·테스트를 재사용했고, 그 위에 도구 계약, Harness, 조건 Workflow와 화면을 추가했습니다. 기존 구현 설명은 [PoC README](docs/POC-README.md), 최초 요구사항은 [PRD](PRD.md)에 보존했습니다.
+
+| 활용 기술·자료 | 사용한 부분 | 공식 출처 |
+|---|---|---|
+| Gemini API | 모델의 함수 선택과 구조화된 인자 반환 | [Function Calling](https://ai.google.dev/gemini-api/docs/function-calling) |
+| OpenAI API | 선택적 OpenAI 모델 어댑터 | [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) |
+| Python / Tkinter | Agent 실행과 데스크톱 달력·설정 화면 | [Tkinter 문서](https://docs.python.org/3/library/tkinter.html) |
+| Requests | 사이트 수집과 모델 REST API 요청 | [Requests 문서](https://requests.readthedocs.io/en/latest/) |
+| Beautiful Soup | HTML과 내장 데이터 파싱 | [Beautiful Soup 문서](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) |
+| Pydantic | 도구 입력·모델 출력의 데이터 계약 | [Pydantic 문서](https://docs.pydantic.dev/latest/) |
+| Streamlit | 자연어 시연 UI와 화면 테스트 | [Streamlit 문서](https://docs.streamlit.io/) |
+| pystray / Pillow | 트레이 아이콘과 이미지 처리 | [pystray 문서](https://pystray.readthedocs.io/en/latest/), [Pillow 문서](https://pillow.readthedocs.io/en/stable/) |
+| PyInstaller | 선택적 Windows EXE 빌드 | [PyInstaller 문서](https://pyinstaller.org/en/stable/) |
+| ChatGPT / Codex | 개발·검증·문서화 보조 | [ChatGPT](https://openai.com/chatgpt/), [Codex](https://openai.com/codex/) |
+
+공모전 정보의 출처는 [링커리어](https://linkareer.com/list/contest), [캠퍼스픽](https://www.campuspick.com/contest), 기존 PoC의 [요즘것들](https://www.allforyoung.com/posts/contest)입니다. 요즘것들은 현재 실시간 수집을 보류합니다. 원본 수집 자료는 공개 저장소에서 제외하고, 공개 재현에는 직접 작성한 [합성 예제](sample_data/README.md)를 사용합니다. 라이브러리는 의존성으로 사용하며 버전은 `requirements*.txt`에 기록했습니다.
 
 최초 요구사항은 [PRD](PRD.md), 현재 설계는 [아키텍처](docs/ARCHITECTURE.md), 발표 예시는 [시연 안내](docs/DEMO.md), 데스크톱 사용법은 [사용 안내](docs/DESKTOP.txt)에 있습니다. PRD 이후 추가된 데스크톱·주기적 확인·Gemini 지원의 현재 상태는 이 README를 기준으로 합니다.
